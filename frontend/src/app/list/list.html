@@ -1,0 +1,29 @@
+<h5 class="section-title text-center pb-2 pt-4 my-5">Hero App List</h5>
+
+<div class="container my-5">
+    <div class="row">
+        @for (item of heros; track item._id) {
+            <div class="col-lg-4 col-md-6 col-12">
+                <div class="card card-list my-4">
+                    <div class="card-body">
+                        <img [src]="item.image" class="card-img-top" alt="">
+                        <div class="card-title my-2">
+                            {{item.name}} 
+                        </div>
+                        <div class="card-body d-flex justify-content-between">
+                            <p class="card-desc-text">{{item.power}}</p>
+                            <div>
+                                <button class="btn btn-success rounded-4 waves-effect p-icon me-1">
+                                    <img style="width: 20px;" src="edit-icon.svg" alt="">
+                                </button>
+                                <button (click)="deletehero(item._id )" type="button" class="btn btn-danger rounded-4 waves-effect p-icon mx-2">
+                                    <img src="delete-icon.svg" alt="">
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
